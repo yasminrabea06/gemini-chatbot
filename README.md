@@ -1,6 +1,8 @@
 # Gemini CLI Chatbot
 
-A simple command-line chatbot built with Python and Google's Gemini API. This project was developed as a hands-on learning exercise to explore LLM integration, prompt engineering, conversation history, and API error handling.
+A simple command-line chatbot built with Python and Google's Gemini API.
+
+This project was developed as a hands-on learning exercise to explore LLM integration, prompt engineering, conversation history, and API error handling.
 
 ## Features
 
@@ -24,15 +26,17 @@ A simple command-line chatbot built with Python and Google's Gemini API. This pr
 ## Project Structure
 
 ```text
-email-replier/
+gemini-chatbot/
+├── .venv/
 ├── src/
-│   └── email_replier/
-│       └── chat.py
+│   └── gemini_chatbot/
+│       └── chatbot.py
 ├── .env
 ├── .gitignore
+├── .python-version
 ├── pyproject.toml
-├── uv.lock
-└── README.md
+├── README.md
+└── uv.lock
 ```
 
 ## Getting Started
@@ -41,16 +45,18 @@ email-replier/
 
 ```bash
 git clone <your-repository-url>
-cd email-replier
+cd gemini-chatbot
 ```
 
 ### 2. Install dependencies
+
+Make sure [uv](https://docs.astral.sh/uv/) is installed, then run:
 
 ```bash
 uv sync
 ```
 
-### 3. Configure your API key
+### 3. Configure the API key
 
 Create a `.env` file in the project root directory:
 
@@ -65,35 +71,36 @@ Get your API key from [Google AI Studio](https://aistudio.google.com/apikey).
 ### 4. Run the chatbot
 
 ```bash
-uv run python src/email_replier/chat.py
+uv run python src/gemini_chatbot/chatbot.py
 ```
 
 ## Usage
 
-Start the chatbot by running the command above, then type your message in the terminal.
+Run the chatbot using the command above.
 
-- Enter a message to receive a response.
-- The conversation history is maintained during the session.
-- Type `quit` to exit the chatbot.
+- Enter a message to receive an AI-generated response.
+- The chatbot maintains conversation context throughout the session.
+- Type `quit` to exit the application.
 
 ## Learning Objectives
 
-This project helped me practice:
+Through this project, I practiced:
 
-- Working with external APIs using Python.
+- Integrating external APIs with Python.
 - Understanding LLM requests and responses.
 - Using system instructions to guide model behavior.
 - Managing conversation history.
 - Handling API exceptions and implementing retry logic.
-- Tracking token usage.
-- Improving terminal output with Rich.
+- Monitoring token usage.
+- Formatting terminal output using Rich.
 
 ## Notes
 
 - An active Gemini API key is required.
 - API usage is subject to Google's rate limits and quotas.
-- The conversation history is stored in memory and is cleared when the application exits.
+- Conversation history is stored in memory and cleared when the application exits.
+- The `.env` file is excluded from version control to protect sensitive credentials.
 
 ---
 
-**Status:** Learning Project / Work in Progress
+**Project Status:** Learning Project / Work in Progress
